@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شَامِـيكْس | السوق المستقلة (SHAMIX Admin)</title>
+  <title>شَامِـيكْس | لوحة المدير المستقلة (SHAMIX Admin)</title>
   <style>
     :root {
       --bg: #0d0816;
@@ -282,23 +282,23 @@
 <section id="authView" class="auth-wrap">
   <div class="auth-card">
     <div class="brand-mark">ش</div>
-    <h1 class="auth-title">شَامِـيكْس • السوق</h1>
-    <p class="auth-sub">تسوّق وتابع طلباتك وإعلاناتك</p>
+    <h1 class="auth-title">شَامِـيكْس • إدارة المتجر</h1>
+    <p class="auth-sub">الطلبات والمخزون والحسابات في مكان واحد</p>
     <div id="authError" class="alert alert-bad" style="display:none;"></div>
     <div class="field">
-      <label>البريد الإلكتروني </label>
+      <label>البريد الإلكتروني لحساب المدير</label>
       <input id="loginEmail" class="input" type="email" placeholder="admin@example.com" autocomplete="email" />
     </div>
     <div class="field">
       <label>كلمة المرور</label>
       <input id="loginPassword" class="input" type="password" placeholder="••••••••" autocomplete="current-password" />
     </div>
-    <button id="loginBtn" class="btn btn-primary btn-full" onclick="AdminAuth.login()">دخول إلى السوق</button>
+    <button id="loginBtn" class="btn btn-primary btn-full" onclick="AdminAuth.login()">دخول إلى لوحة المدير</button>
     <div style="margin-top:12px;display:flex;gap:8px;">
-      <button class="btn btn-ghost btn-full" onclick="AdminApp.enterDemo()">معاينة محلية للقراءة فقط</button>
+      
     </div>
     <p style="font-size:11.5px;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.6;">
-      استخدم حساباً مؤكداً • SHAMIX 20
+      دخول مخصص للمالك • SHAMIX 21
 </p>
   </div>
 </section>
@@ -309,7 +309,7 @@
     <div class="topbar-brand">
       <div class="topbar-logo">ش</div>
       <div>
-        <div class="topbar-title">شَامِـيكْس | السوق</div>
+        <div class="topbar-title">شَامِـيكْس | تطبيق المدير</div>
         <div id="topStatus" class="topbar-sub">متصل بالخادم</div>
       </div>
     </div>
@@ -400,10 +400,10 @@
 
 const demoCats={"smartphones": "موبايلات", "laptops": "لابتوبات", "homeware": "أدوات منزلية", "misc": "منوّع", "appliances": "أجهزة منزلية", "furniture": "أثاث ومفروشات", "climate": "تكييف وتدفئة", "solar": "طاقة وكهرباء", "tablets": "تابلت وآيباد", "desktop": "كمبيوتر وقطع", "monitors": "شاشات وتلفزيون", "gaming": "ألعاب وكونسول", "audio": "صوتيات وساعات", "cameras": "كاميرات وتصوير", "network": "شبكات واتصال", "accessories": "إكسسوارات", "office": "معدات مكتبية", "tools": "عدد ومعدات", "sports": "رياضة ودراجات", "clothing": "ملابس وأحذية", "kids": "مستلزمات أطفال", "books": "كتب وقرطاسية", "garden": "حدائق وزراعة", "music": "آلات موسيقية", "cars": "السيارات المستعملة"};
 
-const shop=true;
+const shop=false;
 const $=id=>document.getElementById(id), val=id=>$(id).value.trim(), main=$('mainContent'), money=n=>fmtMoney(n)+' جديدة';
 let token='',demo=false,busy=false,tab=shop?'catalog':'dashboard',page=0,q='',status='',cat='',D={},rows=[],cart=[],key='',seq=0;
-const nav=shop?{catalog:'السوق',cart:'السلة',mine:'حسابي',ad:'أضف إعلاناً',help:'الدعم'}:{dashboard:'الرئيسية',orders:'الطلبات',listings:'المنتجات',money:'الدفعات',categories:'الأقسام',tickets:'الشكاوى',reports:'البلاغات',members:'الأعضاء',events:'السجل',settings:'الإعدادات'};
+const nav=shop?{catalog:'السوق',cart:'السلة',mine:'حسابي',ad:'أضف إعلاناً',help:'الدعم'}:{dashboard:'الرئيسية',orders:'الطلبات',listings:'المنتجات',money:'الدفعات',categories:'الأقسام',slides:'الشرائح',tickets:'الشكاوى',reports:'البلاغات',members:'الأعضاء',events:'السجل',settings:'الإعدادات'};
 const labels={...Object.fromEntries(Object.entries(ORDER_LABELS).map(([k,v])=>[k,v[0]])),published:'منشور',pending:'بانتظار المراجعة',archived:'مؤرشف',needs_edit:'يحتاج تعديلاً',rejected:'مرفوض',open:'مفتوح',closed:'مغلق',collect:'تحصيل',refund:'استرداد',settle:'رد الزيادة',order:'طلب جديد',ad:'إعلان جديد',move:'تحديث الطلب',moderate:'مراجعة',product:'حفظ منتج',category:'قسم',reply:'رد',close:'إغلاق',ticket:'شكوى',report:'بلاغ',ban:'حالة الحساب',settings:'إعدادات'};
 const label=x=>esc(labels[x]||x),btn=(name,fn,c='ghost')=>`<button type="button" class="btn btn-${c}" onclick="A.${esc(fn)}">${esc(name)}</button>`,field=(id,t,v='',type='text')=>`<label>${esc(t)}<input class="input" id="${id}" type="${type}" value="${esc(v)}"></label>`,area=(id,t,v='')=>`<label>${t}<textarea class="input" id="${id}">${esc(v)}</textarea></label>`,check=(id,t,v)=>`<label><input type="checkbox" id="${id}" ${v?'checked':''}> ${esc(t)}</label>`;
 const photo=b=>/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(b.image)?`<img loading="lazy" alt="" class="photo" src="${b.image}">`:'',price=b=>Math.max(1,Math.round(b.price*(100-b.discount)/100)),tag=t=>`<span class="pill-badge b-purple">${label(t)}</span>`;
@@ -450,7 +450,7 @@ function card(r,i){
  if(kind==='categories')return box(esc(r.name)+' '+btn('تسمية','category('+i+')'));
  if(kind==='orders')return box(`${tag(b.status)} ${esc(r.id)}<h3>${esc(b.name)}</h3><small>${fmtDate(b.date)} • ${b.pay==='cod'?'عند الاستلام':'شام كاش'} • ${b.received>=b.total?'مكتمل التحصيل':'غير مكتمل'}</small><div class="flex split"><b>${money(b.total)}</b>${btn('التفاصيل','order('+i+')','primary')}</div>`);
  if(kind==='tickets'||kind==='reports')return box(tag(b.status)+' '+esc(b.name)+b.messages.map(m=>`<p>${esc(m.text)}<small>${esc(m.from)} • ${fmtDate(m.at)}</small></p>`).join('')+(shop||b.status==='closed'?'':btn('رد','confirm('+i+',"reply")','primary')+btn('إغلاق','confirm('+i+',"close")')));
- return box(`${photo(b)}<div class="flex">${tag(b.status)} ${esc(D.cats?.[b.category]||b.category)} • ${b.source==='user'?'مستعمل':'متجر'}</div><b>${esc(b.name)}</b><small>${esc(b.device)} ${esc(b.description)} ${esc(b.warranty)} ${esc(b.reason)}</small><div class="flex split"><b>${money(price(b))}</b>${b.source==='user'?esc(b.phone):'المخزون '+Number(b.stock)}</div><div class="flex">${shop?(tab!=='catalog'?'':(b.source==='store'&&b.stock>0?btn('أضف للسلة','add('+i+')','primary'):b.source==='user'&&/^09\d{8}$/.test(b.phone)?'<a class="btn btn-primary" href="tel:'+b.phone+'">اتصال</a>':'نفد المخزون')+btn('إبلاغ','flag('+i+')')):btn('تعديل','edit('+i+')')+['published','archived',...(b.source==='user'?['needs_edit','rejected']:[])].filter(t=>t!==b.status).map(t=>btn(({published:'نشر',archived:'أرشفة',needs_edit:'طلب تعديل',rejected:'رفض'})[t],'confirm('+i+',"moderate","'+t+'")')).join('')} </div>`)
+ return box(`<small dir="ltr">${esc(r.id)}</small>${photo(b)}<div class="flex">${tag(b.status)} ${esc(D.cats?.[b.category]||b.category)} • ${b.source==='user'?'مستعمل':'متجر'}</div><b>${esc(b.name)}</b><small>${esc(b.device)} ${esc(b.description)} ${esc(b.warranty)} ${esc(b.reason)}</small><div class="flex split"><b>${money(price(b))}</b>${b.source==='user'?esc(b.phone):'المخزون '+Number(b.stock)}</div><div class="flex">${shop?(tab!=='catalog'?'':(b.source==='store'&&b.stock>0?btn('أضف للسلة','add('+i+')','primary'):b.source==='user'&&/^09\d{8}$/.test(b.phone)?'<a class="btn btn-primary" href="tel:'+b.phone+'">اتصال</a>':'نفد المخزون')+btn('إبلاغ','flag('+i+')')):btn('تعديل','edit('+i+')')+['published','archived',...(b.source==='user'?['needs_edit','rejected']:[])].filter(t=>t!==b.status).map(t=>btn(({published:'نشر',archived:'أرشفة',needs_edit:'طلب تعديل',rejected:'رفض'})[t],'confirm('+i+',"moderate","'+t+'")')).join('')} </div>`)
 }
 async function render(){
  let n=++seq;header();main.innerHTML=head()+'<small>جارٍ التحميل…</small>';
@@ -458,7 +458,7 @@ async function render(){
  let html='',filters='',data;
  if(!shop&&['dashboard','categories','settings'].includes(tab)||shop&&['catalog','ad'].includes(tab)){
  data=await rpc(shop?'catalog':'dashboard',{q,page,cat});if(n!==seq)return;D=data;header()}
- if(tab==='dashboard')html=dash();
+ if(tab==='slides'){html=await manageSlides();if(n!==seq)return}else if(tab==='dashboard')html=dash();
  else if(tab==='settings')html=settings();
  else if(tab==='cart')html=basket();
  else if(tab==='ad')html=productForm({},true);
@@ -526,5 +526,24 @@ const A=window.AdminApp=window.A={async signup(){if(busy)return;busy=true;try{
 window.addEventListener('offline',()=>toast('انقطع الاتصال، تحقق من آخر عملية قبل تكرارها'));
 setInterval(async()=>{if(shop||!token||busy||document.hidden||demo)return;try{let d=await rpc('dashboard');if(Object.keys(d.counts).some(k=>d.counts[k]>(D.counts[k]||0)))toast('لديك طلب أو مراجعة جديدة');D.counts=d.counts;header();if(tab==='dashboard'){D=d;main.innerHTML=head()+dash()}}catch{$('topStatus').textContent='تحقق من الاتصال'}},60000);
 
+
+async function extra(op,p={}){
+ let headers={apikey:SB_KEY,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ let r=await fetch(SB_URL+'/rest/v1/rpc/shamix21',{method:'POST',headers,body:JSON.stringify({op,p})});
+ if(r.status===401&&token){token='';if(shop)sessionStorage.removeItem('shx21user');location.reload();throw Error('انتهت الجلسة')}
+ let d=await r.json();if(!r.ok)throw Error(d.code==='PGRST202'?'يلزم تثبيت تحديث قاعدة البيانات V21':d.message||'تعذر الاتصال');return d
+}
+
+let slides21=[];
+async function manageSlides(){
+ let data=await extra('slides');slides21=data;
+ return '<div class="tile">'+field('bannerTitle','عنوان الشريحة')+field('caption','النص المختصر')+field('link','معرّف منتج منشور اختياري من قسم المنتجات')+field('url','رابط HTTPS مباشر لصورة أو فيديو')+check('video','الرابط لفيديو MP4',false)+'<label>أو ارفع صورة من الهاتف<input id="file" class="input" type="file" accept="image/*"></label>'+btn('إضافة الشريحة','newSlide()','primary')+'</div>'+data.map((b,i)=>'<div class="tile">'+photo({image:b.media})+'<b>'+esc(b.title)+'</b><small>'+esc(b.caption)+' • '+esc(b.link)+'</small><div class="flex">'+btn(b.visible?'إخفاء':'إظهار','slideAction('+i+',"toggle")')+btn('حذف','askSlide('+i+')','bad')+'</div></div>').join('')
+}
+Object.assign(A,{
+ askSlide(i){modal('حذف الشريحة',esc(slides21[i].title)+' '+btn('تأكيد الحذف','slideAction('+i+',"remove")','bad'))},
+ async slideAction(i,op,p){if(busy)return;busy=true;try{await extra(op,p||{id:slides21[i].id});close();await render();toast('تم الحفظ')}catch(e){toast(e.message)}finally{busy=false}},
+ async newSlide(){try{let img=await imageFile();await A.slideAction(-1,'add',{title:val('bannerTitle'),caption:val('caption'),link:val('link'),media:img||val('url'),video:!img&&$('video').checked})}catch(e){toast(e.message)}}
+})
 
 })();</script></body></html>
